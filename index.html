@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>杨子涵 | Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(180deg, #f0efff 0%, #ffffff 30%, #fafaff 100%);
+    color: #1e1b4b;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: rgba(99,102,241,0.15); }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 14px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(99,102,241,0.08);
+  }
+  nav .logo {
+    font-weight: 700; font-size: 1rem; color: #312e81;
+    letter-spacing: -0.02em;
+  }
+  nav .logo span { color: #6366f1; }
+  nav .links { display: flex; gap: 32px; }
+  nav .links a {
+    color: #6366f1; text-decoration: none; font-size: 0.85rem;
+    font-weight: 500; transition: color 0.2s;
+  }
+  nav .links a:hover { color: #312e81; }
+
+  @media (max-width: 640px) {
+    nav { padding: 14px 20px; }
+    nav .links { display: none; }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 100px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-circle {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 60%);
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+  }
+  .hero-bg-circle2 {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 50%);
+    bottom: -100px; right: -100px;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 720px; }
+
+  .hero .badge {
+    display: inline-block;
+    font-size: 0.78rem; font-weight: 600;
+    padding: 5px 18px;
+    border-radius: 100px;
+    background: rgba(99,102,241,0.08);
+    color: #6366f1;
+    margin-bottom: 24px;
+    letter-spacing: 0.03em;
+  }
+
+  .hero h1 {
+    font-size: 4rem; font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: #1e1b4b;
+  }
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: #6b7280;
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto 32px;
+  }
+
+  .hero-cta {
+    display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 28px; border-radius: 10px;
+    font-size: 0.88rem; font-weight: 500;
+    text-decoration: none; transition: all 0.2s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary {
+    background: #6366f1; color: #fff;
+  }
+  .btn-primary:hover {
+    background: #4f46e5; transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(99,102,241,0.2);
+  }
+  .btn-outline {
+    background: transparent; color: #6366f1;
+    border: 1.5px solid rgba(99,102,241,0.2);
+  }
+  .btn-outline:hover {
+    border-color: #6366f1; transform: translateY(-1px);
+  }
+
+  /* stats */
+  .stats-row {
+    display: flex; justify-content: center; gap: 48px;
+    margin-top: 48px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-size: 2rem; font-weight: 800;
+    color: #312e81;
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: #9ca3af; margin-top: 4px; }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 2.4rem; }
+    .stats-row { gap: 28px; }
+  }
+
+  /* ===== SECTION ===== */
+  .section {
+    max-width: 900px; margin: 0 auto; padding: 80px 24px;
+  }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: #6366f1;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 1.8rem; font-weight: 700;
+    color: #1e1b4b;
+    margin-bottom: 40px;
+    letter-spacing: -0.02em;
+  }
+
+  /* ===== ABOUT ===== */
+  .about-content {
+    max-width: 680px;
+    font-size: 0.95rem; color: #6b7280;
+    line-height: 1.8;
+  }
+  .about-content p { margin-bottom: 12px; }
+  .about-info {
+    margin-top: 24px;
+    display: flex; gap: 32px; flex-wrap: wrap;
+  }
+  .about-info-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.9rem; color: #4b5563;
+  }
+
+  /* ===== SKILLS ===== */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+  }
+  .skill-item {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+    cursor: default;
+    transition: all 0.2s;
+  }
+  .skill-item:hover {
+    border-color: #6366f1;
+    box-shadow: 0 2px 12px rgba(99,102,241,0.08);
+    transform: translateY(-2px);
+  }
+  .skill-icon { font-size: 1.5rem; margin-bottom: 6px; }
+  .skill-name { font-size: 0.85rem; font-weight: 500; color: #374151; }
+
+  /* ===== PROJECTS ===== */
+  .project-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 28px 30px;
+    margin-bottom: 14px;
+    transition: all 0.2s;
+  }
+  .project-card:hover {
+    border-color: #d1d5db;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    transform: translateY(-1px);
+  }
+  .project-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .project-name { font-size: 1.1rem; font-weight: 600; color: #1e1b4b; }
+  .project-badge {
+    display: inline-block; font-size: 0.7rem; font-weight: 500;
+    padding: 3px 12px; border-radius: 20px;
+    background: rgba(99,102,241,0.08); color: #6366f1;
+    white-space: nowrap;
+  }
+  .project-badge.gold { background: rgba(217,119,6,0.1); color: #b45309; }
+  .project-badge.blue { background: rgba(37,99,235,0.08); color: #1d4ed8; }
+  .project-badge.purple { background: rgba(139,92,246,0.08); color: #7c3aed; }
+  .project-badge.green { background: rgba(5,150,105,0.08); color: #047857; }
+  .project-badge.gray { background: rgba(107,114,128,0.08); color: #52525b; }
+  .project-desc { font-size: 0.9rem; color: #6b7280; line-height: 1.7; }
+  .project-tools {
+    margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .project-tools span {
+    font-size: 0.7rem; padding: 2px 10px; border-radius: 8px;
+    background: #f9fafb; border: 1px solid #e5e7eb; color: #6b7280;
+  }
+
+  /* ===== AWARDS ===== */
+  .awards-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+  .award-item {
+    background: #fff; border: 1px solid #e5e7eb;
+    border-radius: 12px; padding: 18px 20px;
+    display: flex; align-items: center; gap: 14px;
+    transition: all 0.2s;
+  }
+  .award-item:hover {
+    border-color: #d1d5db;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .award-emoji { font-size: 1.3rem; }
+  .award-title { font-size: 0.88rem; font-weight: 500; color: #374151; }
+  .award-sub { font-size: 0.78rem; color: #9ca3af; margin-top: 2px; }
+
+  @media (max-width: 640px) {
+    .awards-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-box {
+    text-align: center; max-width: 500px; margin: 0 auto;
+  }
+  .contact-box .email {
+    color: #6366f1; font-size: 1.1rem; font-weight: 600;
+    text-decoration: none;
+  }
+  .contact-box .email:hover { text-decoration: underline; }
+  .contact-box .note {
+    margin-top: 12px; color: #9ca3af; font-size: 0.85rem;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center; padding: 40px 24px;
+    border-top: 1px solid #e5e7eb;
+    color: #9ca3af; font-size: 0.82rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">杨<span>子涵</span></div>
+  <div class="links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#awards">Awards</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle2"></div>
+  <div class="hero-content">
+    <div class="badge">✦ OctaCore · 1 + 8 AI</div>
+    <h1>
+      <span class="highlight">杨子涵</span><br>
+      产品 × AI × 创造
+    </h1>
+    <p class="hero-desc">
+      产品端负责人，专注情绪识别与大健康系统。<br>
+      从 0 到 1 打造 9 个 AI 产品，用「1 人 + 8 AI Agent」<br>
+      模式走进 3 家企业交付产品。
+    </p>
+    <div class="hero-cta">
+      <a href="mailto:2511747930@qq.com" class="btn btn-primary">📧 联系我</a>
+      <a href="#projects" class="btn btn-outline">查看项目 →</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-num">9</div><div class="stat-label">AI 产品</div></div>
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">企业交付</div></div>
+      <div class="stat-item"><div class="stat-num">8</div><div class="stat-label">AI Agent</div></div>
+      <div class="stat-item"><div class="stat-num">🏆 5</div><div class="stat-label">奖项</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-label">✦ About</div>
+  <h2 class="section-title">非典型理工生，<br>用 AI 做点真的东西</h2>
+  <div class="about-content">
+    <p>不会写传统代码，但能用 AI 工具做出完整产品。</p>
+    <p>从 AI 宠物、非遗文旅数字化、AI 硬件到叙事游戏，涉足多个领域。北京工商大学 · 供应链专业 2024 级。相信「一个人 + AI」的时代已经到来，并用 OctaCore 验证了这套模式。</p>
+  </div>
+  <div class="about-info">
+    <span class="about-info-item">🎓 北京工商大学 · 供应链专业</span>
+    <span class="about-info-item">🐙 OctaCore · 1人 + 8 AI Agent</span>
+    <span class="about-info-item">🏆 挑战杯北京市特等奖</span>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="section-label">✦ Skills</div>
+  <h2 class="section-title">能力 & 技术</h2>
+  <div class="skills-grid">
+    <div class="skill-item"><div class="skill-icon">🤖</div><div class="skill-name">Vibe Coding · AI 全栈</div></div>
+    <div class="skill-item"><div class="skill-icon">🐍</div><div class="skill-name">Python</div></div>
+    <div class="skill-item"><div class="skill-icon">🧠</div><div class="skill-name">多模态情绪识别</div></div>
+    <div class="skill-item"><div class="skill-icon">📱</div><div class="skill-name">微信小程序</div></div>
+    <div class="skill-item"><div class="skill-icon">🔧</div><div class="skill-name">ESP32 硬件</div></div>
+    <div class="skill-item"><div class="skill-icon">🌐</div><div class="skill-name">Flask / Node.js</div></div>
+    <div class="skill-item"><div class="skill-icon">🎯</div><div class="skill-name">AI Agent 架构</div></div>
+    <div class="skill-item"><div class="skill-icon">📦</div><div class="skill-name">产品全链路 0→1</div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="section-label">✦ Projects</div>
+  <h2 class="section-title">做过的产品</h2>
+
+  <div class="project-card">
+    <div class="project-header">
+      <div class="project-name">🏔️ 西游秘境 · 数智南天门</div>
+      <span class="project-badge gold">🏆 挑战杯北京市特等奖</span>
+    </div>
+    <div class="project-desc">北京延庆南天门村文旅数字化项目。以「倒叙西游·追本溯源」打造沉浸式体验，涵盖智慧导览小程序、打卡徽章、通关文牒、积分商城、AI 数字人向导。用 AI 活化非遗文化。</div>
+    <div class="project-tools"><span>文旅数字化</span><span>微信小程序</span><span>AI 导览</span></div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header">
+      <div class="project-name">🦐 龙龙小虾 · 多模态情绪感知 AI 宠物</div>
+      <span class="project-badge blue">📄 软著申请中</span>
+    </div>
+    <div class="project-desc">微信小程序 v9.3，语音 + 图像 + 触觉三模态融合。V1–V9 九轮迭代：养成系统 / AI 情感聊天 / 情绪空间 / 成就系统 / 粒子特效。对接通义千问 API。</div>
+    <div class="project-tools"><span>微信小程序</span><span>多模态 AI</span><span>情绪识别</span></div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header">
+      <div class="project-name">🎮 灵墟旧约 · 叙事游戏</div>
+      <span class="project-badge gray">🎮 腾讯云黑客松</span>
+    </div>
+    <div class="project-desc">山海经世界观 AI 叙事游戏，情绪引擎驱动开放式剧本。OctaCore 出品，文游叙事 + 事件对话，构建四卷残境世界。</div>
+    <div class="project-tools"><span>叙事游戏</span><span>情绪引擎</span><span>AI 剧本</span></div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header">
+      <div class="project-name">🧪 情绪健康 AI 监测系统</div>
+      <span class="project-badge purple">🏆 OPC 全国 45 强</span>
+    </div>
+    <div class="project-desc">签约西藏充氧宝科技。覆盖高原 / 运动 / 脑疲劳 / 银发四大场景。情绪检测 → 趣味解读 → 健康建议 → 产品推荐。合作中科院心理所、北师大、中国中医科学院。</div>
+    <div class="project-tools"><span>情绪识别</span><span>大健康</span><span>多模态</span></div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header">
+      <div class="project-name">📦 小蓝墩 · AI 情绪陪伴硬件</div>
+      <span class="project-badge green">ESP32 硬件原型</span>
+    </div>
+    <div class="project-desc">ESP32 嵌入式原型，基于触摸传感 + AI Agent 微架构。商业计划书定价 299–499 元。AI 走进物理世界的探索。</div>
+    <div class="project-tools"><span>ESP32</span><span>IoT</span><span>硬件</span></div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="section" id="awards">
+  <div class="section-label">✦ Awards</div>
+  <h2 class="section-title">荣誉奖项</h2>
+  <div class="awards-grid">
+    <div class="award-item">
+      <div class="award-emoji">🏆</div>
+      <div><div class="award-title">挑战杯北京市特等奖</div><div class="award-sub">西游秘境 · 数智南天门</div></div>
+    </div>
+    <div class="award-item">
+      <div class="award-emoji">🥈</div>
+      <div><div class="award-title">黑客松二等奖</div><div class="award-sub">Dishcovery · 菜单文化推荐引擎</div></div>
+    </div>
+    <div class="award-item">
+      <div class="award-emoji">🥈</div>
+      <div><div class="award-title">黑客松二等奖</div><div class="award-sub">幻宠心镜 · AI 情绪宠物</div></div>
+    </div>
+    <div class="award-item">
+      <div class="award-emoji">🌱</div>
+      <div><div class="award-title">GSF 人类赋能奖</div><div class="award-sub">EduMemory · AI 学习记忆系统</div></div>
+    </div>
+    <div class="award-item">
+      <div class="award-emoji">📋</div>
+      <div><div class="award-title">OPC 全国 45 强</div><div class="award-sub">情绪健康系统</div></div>
+    </div>
+    <div class="award-item">
+      <div class="award-emoji">📄</div>
+      <div><div class="award-title">软著申请中</div><div class="award-sub">龙龙小虾 · 多模态情绪识别</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="section-label">✦ Contact</div>
+  <div class="contact-box">
+    <h2 class="section-title" style="margin-bottom:12px;">一起搞点有意思的</h2>
+    <p style="color:#6b7280;margin-bottom:20px;">一个人 + AI，做点不一样的东西</p>
+    <a href="mailto:2511747930@qq.com" class="email">📧 2511747930@qq.com</a>
+    <div class="note">📞 18810093687 · 🐙 OctaCore</div>
+  </div>
+</section>
+
+<div class="footer">
+  杨子涵 · OctaCore 🐙 · 2026
+</div>
+
+</body>
+</html>
